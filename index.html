@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bhratha.DEV | Time-Respecting Professional Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #000000;
+            --text-main: #FFFFFF;
+            --orange: #FF8C00;
+            --green: #00FF7F;
+            --blue: #007BFF;
+            --gray-50: #FAFAFA;
+            --gray-100: #F5F5F5;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+
+        /* Pre-Authentication (Black/White/Grey) */
+        body.pre-auth {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+        }
+
+        body.pre-auth h1, 
+        body.pre-auth h2, 
+        body.pre-auth h3,
+        body.pre-auth p,
+        body.pre-auth .text-content {
+            color: var(--text-main) !important;
+        }
+
+        body.pre-auth .bg-section {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%) !important;
+        }
+
+        body.pre-auth .border-element {
+            border-color: #333 !important;
+        }
+
+        body.pre-auth .btn-auth {
+            background: #333 !important;
+            color: white !important;
+            border: 1px solid #444 !important;
+        }
+
+        /* Post-Authentication (Full Color) */
+        body.post-auth {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+        }
+
+        body.post-auth .rupee {
+            color: var(--green) !important;
+            font-weight: 700;
+        }
+
+        body.post-auth .symbol-blue {
+            color: var(--blue) !important;
+        }
+
+        body.post-auth .highlight-orange {
+            color: var(--orange) !important;
+        }
+
+        .section-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-primary {
+            background-color: var(--orange);
+            color: black;
+            border: none;
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--orange);
+            border: 1px solid var(--orange);
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 140, 0, 0.1);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid transparent;
+            padding: 18px;
+            margin: 12px 0;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .question-card:hover {
+            background: rgba(255, 140, 0, 0.05);
+            border-left-color: var(--orange);
+            transform: translateX(5px);
+        }
+
+        .question-card.selected {
+            background: rgba(255, 140, 0, 0.1);
+            border-left-color: var(--orange);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: linear-gradient(to right, var(--orange), var(--green));
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .dashboard-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-2px);
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            max-width: 500px;
+            background: var(--bg);
+            border: 1px solid var(--orange);
+            padding: 40px;
+            position: relative;
+            border-radius: 10px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 1001;
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--orange);
+            display: inline-block;
+            margin-right: 12px;
+            position: relative;
+            cursor: pointer;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+
+        .checkbox-custom.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--orange);
+            font-weight: bold;
+        }
+
+        .integrity-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(0, 255, 127, 0.1);
+            color: var(--green);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .job-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .job-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--orange);
+            background: rgba(255, 140, 0, 0.1);
+            padding: 10px 15px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .triple-zero-badge {
+            background: linear-gradient(135deg, #00FF7F 0%, #007BFF 100%);
+            color: black;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .blockchain-visual {
+            position: relative;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--green) 25%, 
+                var(--blue) 50%, 
+                var(--orange) 75%, 
+                transparent 100%);
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .blockchain-visual::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 20px;
+            background: linear-gradient(90deg, 
+                rgba(0, 255, 127, 0.8) 0%, 
+                rgba(0, 123, 255, 0.8) 100%);
+            animation: blockchainFlow 3s linear infinite;
+        }
+
+        @keyframes blockchainFlow {
+            0% { left: -20px; }
+            100% { left: 100%; }
+        }
+
+        .aadhar-verified {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .aadhar-verified::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--orange);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF9F33;
+        }
+    </style>
+</head>
+<body class="pre-auth">
+    <!-- Pre-Authentication Container -->
+    <div id="pre-auth-container" class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="border-b border-gray-800 py-4">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-center">
+                    <div class="text-xl font-bold">bhratha<span class="text-gray-400">.DEV</span></div>
+                    <div class="space-x-4">
+                        <button onclick="showSection('about')" class="text-gray-400 hover:text-white transition">About</button>
+                        <button onclick="showAuthModal()" class="btn-auth px-6 py-2 rounded">Authenticate</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="py-20 bg-section">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    <span class="text-white">TIME</span>
+                    <span class="text-gray-400"> > </span>
+                    <span class="text-white">MONEY</span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-10 max-w-3xl mx-auto">
+                    India's first time-respecting professional ecosystem. Where integrity, productivity, and unity create meaningful work without corporate pressure.
+                </p>
+                <div class="space-x-4">
+                    <button onclick="showSection('about')" class="btn-auth px-8 py-3 rounded text-lg">Learn More</button>
+                    <button onclick="showAuthModal()" class="bg-white text-black px-8 py-3 rounded text-lg font-semibold hover:bg-gray-100 transition">Join Brotherhood</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-container active py-20">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-10 text-center">The bhratha Vision</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="p-8 border-element border rounded-lg">
+                        <div class="text-4xl mb-4">3<span class="text-gray-400">Cr</span></div>
+                        <h3 class="text-xl mb-3">Members Target</h3>
+                        <p class="text-gray-400">Building India's largest integrity-driven professional network</p>
+                    </div>
+                    
+                    <div class="p-8 border-element border rounded-lg">
+                        <div class="text-4xl mb-4">108<span class="text-gray-400">/mo</span></div>
+                        <h3 class="text-xl mb-3">Subscription</h3>
+                        <p class="text-gray-400">Access to flexible work, brotherhood network, and @bhratha.dev email</p>
+                    </div>
+                    
+                    <div class="p-8 border-element border rounded-lg">
+                        <div class="text-4xl mb-4">19,101</div>
+                        <h3 class="text-xl mb-3">Pin Code Coverage</h3>
+                        <p class="text-gray-400">Transforming work across every Indian locality</p>
+                    </div>
+                </div>
+
+                <!-- Three Pillars -->
+                <div class="mb-20">
+                    <h3 class="text-2xl font-bold mb-8 text-center">Three Pillar Architecture</h3>
+                    <div class="space-y-8">
+                        <div class="p-6 border-element border-l-4 pl-6">
+                            <h4 class="text-xl mb-3">1. bhratha.DEV</h4>
+                            <p class="text-gray-400">3 crore professionals with Aadhar-verified identities, flexible work opportunities, and time-respecting agreements</p>
+                        </div>
+                        
+                        <div class="p-6 border-element border-l-4 pl-6">
+                            <h4 class="text-xl mb-3">2. bhratha.LTD</h4>
+                            <p class="text-gray-400">Exclusive donor & job provider platform with weekly data auctions supporting the foundation</p>
+                        </div>
+                        
+                        <div class="p-6 border-element border-l-4 pl-6">
+                            <h4 class="text-xl mb-3">3. bhratha FOUNDATION</h4>
+                            <p class="text-gray-400">Section 8 non-profit transforming schools, building IPNOTEC hubs, and creating EV fleets</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Triple-Zero Protocol -->
+                <div class="p-8 border-element border rounded-lg mb-12">
+                    <div class="flex items-center mb-6">
+                        <div class="triple-zero-badge mr-4">TRIPLE-ZERO PROTOCOL</div>
+                        <span class="text-gray-400">Mathematically proven integrity</span>
+                    </div>
+                    <p class="text-lg mb-6">Every rupee accounted, every transaction verified, every agreement Godlined. Zero corruption, zero leakage, zero ambiguity.</p>
+                    <div class="blockchain-visual"></div>
+                </div>
+
+                <!-- Authentication CTA -->
+                <div class="text-center">
+                    <button onclick="showAuthModal()" class="btn-auth px-10 py-4 rounded text-xl">
+                        <i class="fas fa-fingerprint mr-3"></i>Authenticate to Continue
+                    </button>
+                    <p class="text-gray-500 mt-4 text-sm">Aadhar OTP verification required for access</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-800 py-8 mt-20">
+            <div class="max-w-6xl mx-auto px-4 text-center text-gray-500">
+                <p>bhratha.DEV | Time-Respecting Professional Ecosystem</p>
+                <p class="text-sm mt-2">Section 8 Non-Profit Company | Est. 2024</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Post-Authentication Container (Initially Hidden) -->
+    <div id="post-auth-container" style="display: none;" class="min-h-screen">
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Header -->
+            <header class="mb-12">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold">
+                            <span class="text-orange">BH</span>
+                            <span class="highlight-wite">RATHA</span>
+                            <span class="symbol-blue">.</span>
+                            <span class="text-green">DEV</span>
+                        </h1>
+                        <p class="text-gray-400 text-sm mt-1">Time-Respecting Professional Ecosystem</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <div id="user-balance" class="text-xl font-bold rupee">₹0</div>
+                            <div class="text-xs text-gray-400">Balance</div>
+                        </div>
+                        <button onclick="logout()" class="btn-secondary px-4 py-2 text-sm">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="mt-8 border-b border-gray-800">
+                    <div class="flex space-x-8">
+                        <button onclick="showSection('dashboard')" class="py-3 border-b-2 border-transparent hover:border-orange-500 transition nav-btn active" data-section="dashboard">Dashboard</button>
+                        <button onclick="showSection('assessment')" class="py-3 border-b-2 border-transparent hover:border-orange-500 transition nav-btn" data-section="assessment">Assessment</button>
+                        <button onclick="showSection('jobs')" class="py-3 border-b-2 border-transparent hover:border-orange-500 transition nav-btn" data-section="jobs">Job Market</button>
+                        <button onclick="showSection('profile')" class="py-3 border-b-2 border-transparent hover:border-orange-500 transition nav-btn" data-section="profile">Profile</button>
+                        <button onclick="showSection('foundation')" class="py-3 border-b-2 border-transparent hover:border-orange-500 transition nav-btn" data-section="foundation">Foundation</button>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section-container active">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Welcome, <span id="user-name">Brother</span></h2>
+                    <p class="text-gray-400">Your integrity-driven professional journey begins here</p>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="grid md:grid-cols-4 gap-6 mb-8">
+                    <div class="dashboard-card">
+                        <div class="text-3xl font-bold rupee" id="integrity-score">100%</div>
+                        <div class="text-gray-400">Integrity Score</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="text-3xl font-bold rupee" id="productivity-score">0%</div>
+                        <div class="text-gray-400">Productivity</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="text-3xl font-bold rupee" id="unity-index">0%</div>
+                        <div class="text-gray-400">Unity Index</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="text-3xl font-bold rupee">₹<span id="earned-total">0</span></div>
+                        <div class="text-gray-400">Earned</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="dashboard-card">
+                        <h3 class="text-xl mb-4 highlight-orange">Complete Your Assessment</h3>
+                        <p class="text-gray-400 mb-6">Finish the 108-question assessment to unlock your professional persona and job matches</p>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Assessment Progress</span>
+                                <span id="assessment-progress">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 h-2 rounded-full">
+                                <div class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <button onclick="showSection('assessment')" class="btn-primary w-full">
+                            Continue Assessment
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3 class="text-xl mb-4 highlight-orange">Available Jobs</h3>
+                        <p class="text-gray-400 mb-6">Browse flexible work opportunities that respect your time</p>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium">Hourly Jobs</div>
+                                    <div class="text-sm text-gray-400">Deadline: 24 hours</div>
+                                </div>
+                                <div class="rupee font-bold">₹1,001</div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium">Weekly Jobs</div>
+                                    <div class="text-sm text-gray-400">Deadline: 7 days</div>
+                                </div>
+                                <div class="rupee font-bold">₹10,001</div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium">Monthly Jobs</div>
+                                    <div class="text-sm text-gray-400">Deadline: 30 days</div>
+                                </div>
+                                <div class="rupee font-bold">₹100,001</div>
+                            </div>
+                        </div>
+                        <button onclick="showSection('jobs')" class="btn-secondary w-full mt-6">
+                            Browse Jobs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-card">
+                    <h3 class="text-xl mb-6 highlight-orange">Recent Activity</h3>
+                    <div id="recent-activity" class="text-gray-400">
+                        <p>No activity yet. Complete your assessment to begin.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assessment Section -->
+            <section id="assessment" class="section-container">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Triple-108 Assessment</h2>
+                    <p class="text-gray-400">Complete 108 questions across three dimensions to discover your professional DNA</p>
+                </div>
+
+                <!-- Assessment Tabs -->
+                <div class="mb-8">
+                    <div class="flex space-x-4 mb-6">
+                        <button onclick="showAssessmentTab('personal')" class="px-6 py-3 rounded-lg assessment-tab active" data-tab="personal">Personal (54)</button>
+                        <button onclick="showAssessmentTab('professional')" class="px-6 py-3 rounded-lg assessment-tab" data-tab="professional">Professional (54)</button>
+                        <button onclick="showAssessmentTab('brotherhood')" class="px-6 py-3 rounded-lg assessment-tab" data-tab="brotherhood">Brotherhood (54)</button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Overall Progress</span>
+                            <span id="overall-progress">0/108</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-3 rounded-full">
+                            <div id="overall-progress-bar" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Assessment -->
+                <div id="personal-assessment" class="assessment-content active">
+                    <div class="mb-6">
+                        <h3 class="text-xl mb-2">Personal Profile</h3>
+                        <p class="text-gray-400">Questions about your lifestyle, values, and personal preferences</p>
+                    </div>
+                    
+                    <div id="personal-question-container">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Professional Assessment -->
+                <div id="professional-assessment" class="assessment-content">
+                    <div class="mb-6">
+                        <h3 class="text-xl mb-2">Professional Profile</h3>
+                        <p class="text-gray-400">Questions about your skills, work style, and career aspirations</p>
+                    </div>
+                    
+                    <div id="professional-question-container">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Brotherhood Assessment -->
+                <div id="brotherhood-assessment" class="assessment-content">
+                    <div class="mb-6">
+                        <h3 class="text-xl mb-2">Brotherhood Alignment</h3>
+                        <p class="text-gray-400">Questions about teamwork, values, and organizational fit</p>
+                    </div>
+                    
+                    <div id="brotherhood-question-container">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Assessment Navigation -->
+                <div class="flex justify-between mt-12">
+                    <button id="prev-question" onclick="previousQuestion()" class="btn-secondary" disabled>
+                        <i class="fas fa-arrow-left mr-2"></i>Previous
+                    </button>
+                    
+                    <div class="text-center">
+                        <div class="timer-display mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span id="question-timer">00:00</span>
+                        </div>
+                        <div class="text-sm text-gray-400">Question <span id="current-question">1</span> of <span id="total-questions">108</span></div>
+                    </div>
+                    
+                    <button id="next-question" onclick="nextQuestion()" class="btn-primary">
+                        Next <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Jobs Section -->
+            <section id="jobs" class="section-container">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Time-Respecting Job Market</h2>
+                    <p class="text-gray-400">Flexible work opportunities with sacred deadlines</p>
+                </div>
+
+                <!-- Job Filters -->
+                <div class="dashboard-card mb-8">
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <select class="form-input" id="job-type">
+                            <option value="">All Job Types</option>
+                            <option value="hourly">Hourly (₹1,001)</option>
+                            <option value="weekly">Weekly (₹10,001)</option>
+                            <option value="monthly">Monthly (₹100,001)</option>
+                        </select>
+                        
+                        <select class="form-input" id="job-category">
+                            <option value="">All Categories</option>
+                            <option value="tech">Technology</option>
+                            <option value="creative">Creative</option>
+                            <option value="admin">Administrative</option>
+                            <option value="consulting">Consulting</option>
+                        </select>
+                        
+                        <input type="text" class="form-input" placeholder="Search jobs..." id="job-search">
+                        
+                        <button onclick="filterJobs()" class="btn-primary">Filter Jobs</button>
+                    </div>
+                </div>
+
+                <!-- Job Listings -->
+                <div id="job-listings">
+                    <!-- Jobs will be loaded here -->
+                </div>
+
+                <!-- Godlined Agreement Info -->
+                <div class="dashboard-card mt-8">
+                    <h3 class="text-xl mb-4 highlight-orange">Godlined Agreements</h3>
+                    <p class="text-gray-400 mb-4">Every job agreement on bhratha.DEV is:</p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-400">
+                        <li><span class="text-white">Blockchain-secured</span> with public verification</li>
+                        <li><span class="text-white">Time-respecting</span> with sacred deadlines</li>
+                        <li><span class="text-white">Triple-verified</span> by independent validators</li>
+                        <li><span class="text-white">Publicly auditable</span> on the bhratha ledger</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section-container">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-1">
+                        <!-- Profile Image -->
+                        <div class="dashboard-card text-center">
+                            <div class="w-32 h-32 bg-gray-800 rounded-full mx-auto mb-4 overflow-hidden" id="profile-image-container">
+                                <!-- AI-generated uniform image will appear here -->
+                            </div>
+                            <h3 id="profile-name" class="text-xl font-bold mb-2">Loading...</h3>
+                            <div class="integrity-badge inline-block mb-4">
+                                <i class="fas fa-shield-alt mr-2"></i>Aadhar Verified
+                            </div>
+                            <p class="text-gray-400 text-sm mb-4" id="profile-email">loading@bhratha.dev</p>
+                            <button onclick="generateUniform()" class="btn-secondary w-full mb-4">
+                                <i class="fas fa-tshirt mr-2"></i>Generate Dream Uniform
+                            </button>
+                            <div class="text-xs text-gray-500">AI maps your mind to professional presentation</div>
+                        </div>
+
+                        <!-- Subscription Status -->
+                        <div class="dashboard-card mt-6">
+                            <h4 class="font-bold mb-4">Subscription</h4>
+                            <div class="mb-4">
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-400">Status</span>
+                                    <span class="rupee font-bold">Active</span>
+                                </div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-400">Renewal</span>
+                                    <span class="rupee">₹108/month</span>
+                                </div>
+                            </div>
+                            <button onclick="showPaymentModal()" class="btn-primary w-full">
+                                <i class="fas fa-credit-card mr-2"></i>Manage Subscription
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <!-- Professional Persona -->
+                        <div class="dashboard-card mb-6">
+                            <h3 class="text-xl font-bold mb-4 highlight-orange">Professional Persona</h3>
+                            <div id="persona-display">
+                                <p class="text-gray-400">Complete your assessment to discover your professional persona</p>
+                            </div>
+                        </div>
+
+                        <!-- Skills & Stats -->
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div class="dashboard-card">
+                                <h4 class="font-bold mb-4">Core Skills</h4>
+                                <div id="skills-list" class="space-y-2">
+                                    <div class="flex justify-between">
+                                        <span>Integrity</span>
+                                        <span class="rupee">100%</span>
+                                    </div>
+                                    <!-- Skills will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-card">
+                                <h4 class="font-bold mb-4">Job Statistics</h4>
+                                <div id="job-stats" class="space-y-2">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Completed</span>
+                                        <span>0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">On Time</span>
+                                        <span>100%</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">Rating</span>
+                                        <span>5.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- @bhratha.dev Email -->
+                        <div class="dashboard-card">
+                            <h4 class="font-bold mb-4 highlight-orange">@bhratha.dev Email</h4>
+                            <p class="text-gray-400 mb-4">Your spam-free professional communication channel</p>
+                            <div class="p-4 bg-gray-900 rounded-lg mb-4">
+                                <div class="font-mono" id="user-bhratha-email">loading...</div>
+                            </div>
+                            <p class="text-sm text-gray-500">
+                                <i class="fas fa-check-circle mr-2 text-green-500"></i>
+                                All communications come with human accountability
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Foundation Section -->
+            <section id="foundation" class="section-container">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">bhratha FOUNDATION</h2>
+                    <p class="text-gray-400">Section 8 Non-Profit | Building India's Future</p>
+                </div>
+
+                <!-- Foundation Overview -->
+                <div class="dashboard-card mb-8">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center p-6 border border-gray-800 rounded-lg">
+                            <div class="text-4xl rupee mb-2">₹1.08<span class="text-2xl">Cr</span></div>
+                            <div class="font-bold mb-2">Phase 1 Investment</div>
+                            <div class="text-sm text-gray-400">Madanapalle Flagship</div>
+                        </div>
+                        
+                        <div class="text-center p-6 border border-gray-800 rounded-lg">
+                            <div class="text-4xl rupee mb-2">10,000+</div>
+                            <div class="font-bold mb-2">Schools Transforming</div>
+                            <div class="text-sm text-gray-400">Paatashaala Initiative</div>
+                        </div>
+                        
+                        <div class="text-center p-6 border border-gray-800 rounded-lg">
+                            <div class="text-4xl rupee mb-2">2,10,111</div>
+                            <div class="font-bold mb-2">Jobs Creating</div>
+                            <div class="text-sm text-gray-400">Across 19,101 pin codes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foundation Initiatives -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="dashboard-card">
+                        <h3 class="text-xl mb-4 highlight-orange">IPNOTEC HUB Model</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-gray-400 mb-6">
+                            <li>1 acre in every village</li>
+                            <li>Coworking + Maker Spaces</li>
+                            <li>IoT Automated Operations</li>
+                            <li>EV Fleet Integration</li>
+                            <li>10 employees per hub</li>
+                        </ul>
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            First hub: Madanapalle (Birthplace of bhratha)
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3 class="text-xl mb-4 highlight-orange">EV Fleet Strategy</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span>Imported Vehicles</span>
+                                <span class="rupee">1</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Indian Vehicles</span>
+                                <span class="rupee">10</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Public Transport</span>
+                                <span class="rupee">1</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>EV Bikes</span>
+                                <span class="rupee">100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Triple-Zero Accounting -->
+                <div class="dashboard-card mb-8">
+                    <h3 class="text-xl mb-4 highlight-orange">Triple-Zero Accounting System</h3>
+                    <p class="text-gray-400 mb-6">Mathematically proven financial integrity</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 bg-gray-900 rounded-lg text-center">
+                            <div class="text-2xl rupee mb-2">Zero</div>
+                            <div class="font-bold">Corruption</div>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-900 rounded-lg text-center">
+                            <div class="text-2xl rupee mb-2">Zero</div>
+                            <div class="font-bold">Leakage</div>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-900 rounded-lg text-center">
+                            <div class="text-2xl rupee mb-2">Zero</div>
+                            <div class="font-bold">Ambiguity</div>
+                        </div>
+                    </div>
+                    
+                    <div class="blockchain-visual"></div>
+                </div>
+
+                <!-- Donation & Data Auction -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="dashboard-card">
+                        <h3 class="text-xl mb-4 highlight-orange">Monday Database Auction</h3>
+                        <p class="text-gray-400 mb-4">Exclusive access to fresh professional data</p>
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400">Release Time</span>
+                                <span class="font-bold">Every Monday 10:01 AM</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400">Current Highest Bid</span>
+                                <span class="rupee font-bold" id="current-bid">₹0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Next Auction</span>
+                                <span id="next-auction">Loading...</span>
+                            </div>
+                        </div>
+                        <button onclick="showBidModal()" class="btn-primary w-full">
+                            <i class="fas fa-gavel mr-2"></i>Place Bid
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3 class="text-xl mb-4 highlight-orange">Support the Foundation</h3>
+                        <p class="text-gray-400 mb-6">100% of funds support bhratha initiatives</p>
+                        <div class="space-y-4">
+                            <button onclick="showDonationModal(1000)" class="btn-secondary w-full">
+                                Donate <span class="rupee">₹1,000</span>
+                            </button>
+                            <button onclick="showDonationModal(10000)" class="btn-secondary w-full">
+                                Donate <span class="rupee">₹10,000</span>
+                            </button>
+                            <button onclick="showDonationModal(100000)" class="btn-secondary w-full">
+                                Donate <span class="rupee">₹100,000</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('auth-modal')">&times;</div>
+            <h2 class="text-2xl mb-6">Brotherhood Authentication</h2>
+            
+            <div class="mb-8">
+                <p class="text-gray-400 mb-6">Aadhar OTP verification required for access</p>
+                
+                <div class="space-y-4">
+                    <input type="text" id="auth-aadhar" class="form-input" placeholder="TYPE 194719471947" maxlength="12">
+                    <input type="text" id="auth-name" class="form-input" placeholder="Full Name as per Aadhar">
+                    <input type="email" id="auth-email" class="form-input" placeholder="Primary Email">
+                    <input type="tel" id="auth-phone" class="form-input" placeholder="Mobile Number">
+                </div>
+                
+                <div class="mt-6">
+                    <div class="flex items-center mb-4">
+                        <div class="checkbox-custom" onclick="toggleCheckbox(this)"></div>
+                        <span class="text-sm">I agree to the Time-Respecting Charter</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="checkbox-custom" onclick="toggleCheckbox(this)"></div>
+                        <span class="text-sm">I accept only the New Tax Regime</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="initiateAadharOTP()" class="btn-primary w-full py-3 mb-4">
+                <i class="fas fa-mobile-alt mr-2"></i>Send Aadhar OTP
+            </button>
+            
+            <div id="otp-section" style="display: none;">
+                <input type="text" id="auth-otp" class="form-input mb-4" placeholder="Enter 123456" maxlength="6">
+                <button onclick="verifyAadharOTP()" class="btn-primary w-full py-3">
+                    <i class="fas fa-check-circle mr-2"></i>Verify & Enter Brotherhood
+                </button>
+            </div>
+            
+            <p class="text-xs text-gray-500 mt-6 text-center">
+                Your data is secured with triple-layer encryption. No information is shared without consent.
+            </p>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('payment-modal')">&times;</div>
+            <h2 class="text-2xl mb-6">bhratha.DEV Subscription</h2>
+            
+            <div class="text-center mb-8">
+                <div class="text-5xl rupee mb-4">₹108</div>
+                <p class="text-gray-400 mb-2">Monthly Brotherhood Access</p>
+                <p class="text-sm text-gray-500">Includes @bhratha.dev email and job access</p>
+            </div>
+            
+            <div class="mb-6">
+                <div class="flex justify-between mb-4">
+                    <span class="text-gray-400">Payment Method</span>
+                    <span class="font-bold">UPI / Net Banking</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center p-3 border border-gray-800 rounded-lg cursor-pointer payment-method active" data-method="upi">
+                        <i class="fas fa-qrcode mr-3 text-xl"></i>
+                        <div>
+                            <div class="font-medium">UPI Payment</div>
+                            <div class="text-sm text-gray-400">Instant confirmation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-3 border border-gray-800 rounded-lg cursor-pointer payment-method" data-method="netbanking">
+                        <i class="fas fa-university mr-3 text-xl"></i>
+                        <div>
+                            <div class="font-medium">Net Banking</div>
+                            <div class="text-sm text-gray-400">Bank transfer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="upi-details" class="p-4 bg-gray-900 rounded-lg mb-6">
+                <div class="text-center mb-4">
+                    <div class="text-lg rupee mb-2">₹108.00</div>
+                    <div class="text-sm text-gray-400">Scan to pay</div>
+                </div>
+                <div class="text-center font-mono text-sm p-3 bg-black rounded mb-4">bhratha.dev@upi</div>
+                <button onclick="simulateUPIPayment()" class="btn-secondary w-full py-2">
+                    Simulate UPI Payment
+                </button>
+            </div>
+            
+            <div id="netbanking-details" class="p-4 bg-gray-900 rounded-lg mb-6" style="display: none;">
+                <div class="space-y-3">
+                    <input type="text" class="form-input" placeholder="Bank Name">
+                    <input type="text" class="form-input" placeholder="Account Number">
+                    <input type="text" class="form-input" placeholder="IFSC Code">
+                </div>
+                <button onclick="simulateBankPayment()" class="btn-secondary w-full py-2 mt-4">
+                    Simulate Bank Transfer
+                </button>
+            </div>
+            
+            <div class="text-xs text-gray-500 text-center">
+                <p>100% of subscription fees support the bhratha Foundation</p>
+                <p class="mt-2">Triple-zero accounting ensures fund integrity</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bid Modal -->
+    <div id="bid-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('bid-modal')">&times;</div>
+            <h2 class="text-2xl mb-6">Database Auction Bid</h2>
+            
+            <div class="mb-6">
+                <p class="text-gray-400 mb-4">Bid for exclusive first access to fresh professional data</p>
+                
+                <div class="p-4 bg-gray-900 rounded-lg mb-6">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-400">Release Time</span>
+                        <span class="font-bold">Monday 10:01 AM</span>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-400">Current Highest Bid</span>
+                        <span class="rupee font-bold" id="modal-current-bid">₹0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Your Max Bid</span>
+                        <span class="rupee font-bold" id="user-max-bid">₹0</span>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 text-sm">Your Bid Amount (₹)</label>
+                    <input type="number" id="bid-amount" class="form-input" placeholder="Enter amount" min="1000" step="1000">
+                </div>
+                
+                <div class="flex items-center mb-6">
+                    <div class="checkbox-custom" onclick="toggleCheckbox(this)"></div>
+                    <span class="text-sm">I understand 100% of bid amount goes to bhratha Foundation</span>
+                </div>
+            </div>
+            
+            <button onclick="placeBid()" class="btn-primary w-full py-3">
+                <i class="fas fa-gavel mr-2"></i>Place Bid
+            </button>
+            
+            <p class="text-xs text-gray-500 mt-6 text-center">
+                Winning bidder gets 24-hour exclusive access to fresh database
+            </p>
+        </div>
+    </div>
+
+    <!-- Donation Modal -->
+    <div id="donation-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('donation-modal')">&times;</div>
+            <h2 class="text-2xl mb-6">Support bhratha Foundation</h2>
+            
+            <div class="text-center mb-8">
+                <div class="text-5xl rupee mb-4" id="donation-amount">₹0</div>
+                <p class="text-gray-400 mb-2">100% supports foundation initiatives</p>
+                <p class="text-sm text-gray-500">Triple-zero accounting ensures fund integrity</p>
+            </div>
+            
+            <div class="mb-6">
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <button onclick="setDonationAmount(1000)" class="p-3 border border-gray-800 rounded-lg hover:border-orange-500 transition">₹1,000</button>
+                    <button onclick="setDonationAmount(5000)" class="p-3 border border-gray-800 rounded-lg hover:border-orange-500 transition">₹5,000</button>
+                    <button onclick="setDonationAmount(10000)" class="p-3 border border-gray-800 rounded-lg hover:border-orange-500 transition">₹10,000</button>
+                    <button onclick="setDonationAmount(50000)" class="p-3 border border-gray-800 rounded-lg hover:border-orange-500 transition">₹50,000</button>
+                    <button onclick="setDonationAmount(100000)" class="p-3 border border-gray-800 rounded-lg hover:border-orange-500 transition">₹1,00,000</button>
+                    <button onclick="setDonationAmount(500000)" class="p-3 border border-gray-800 rounded-lg hover:border-orange-500 transition">₹5,00,000</button>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 text-sm">Custom Amount (₹)</label>
+                    <input type="number" id="custom-donation" class="form-input" placeholder="Enter amount" min="100">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 text-sm">Purpose (Optional)</label>
+                    <select id="donation-purpose" class="form-input">
+                        <option value="general">General Fund</option>
+                        <option value="schools">Paatashaala Schools</option>
+                        <option value="ev">EV Fleet Expansion</option>
+                        <option value="hubs">IPNOTEC Hubs</option>
+                        <option value="tech">Technology Development</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button onclick="processDonation()" class="btn-primary w-full py-3">
+                <i class="fas fa-heart mr-2"></i>Make Donation
+            </button>
+            
+            <p class="text-xs text-gray-500 mt-6 text-center">
+                All donations are tax-exempt under Section 80G
+            </p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content text-center">
+            <div class="text-6xl mb-8" style="color: var(--green);">✓</div>
+            <h2 class="text-2xl mb-4" id="success-title">Success!</h2>
+            <p class="text-gray-400 mb-8" id="success-message">Operation completed successfully.</p>
+            <button onclick="closeModal('success-modal')" class="btn-primary px-8 py-3">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        let userState = {
+            authenticated: false,
+            name: '',
+            email: '',
+            phone: '',
+            aadhar: '',
+            bhrathaEmail: '',
+            integrityScore: 100,
+            productivityScore: 0,
+            unityIndex: 0,
+            balance: 0,
+            earnedTotal: 0,
+            subscriptionActive: false,
+            assessmentProgress: {
+                personal: { completed: 0, total: 54 },
+                professional: { completed: 0, total: 54 },
+                brotherhood: { completed: 0, total: 54 }
+            },
+            currentAssessmentTab: 'personal',
+            currentQuestionIndex: 0,
+            answers: {},
+            persona: null,
+            skills: [],
+            jobStats: {
+                completed: 0,
+                onTime: 100,
+                rating: 5.0
+            }
+        };
+
+        let foundationState = {
+            currentBid: 0,
+            nextAuction: getNextMonday10AM(),
+            donations: []
+        };
+
+        // ==================== QUESTION DATABASE ====================
+        const assessmentQuestions = {
+            personal: [
+                // Lifestyle & Values (20 questions)
+                { text: "What time do you naturally wake up without an alarm?", options: ["Before 6 AM", "6-7 AM", "7-8 AM", "After 8 AM"] },
+                { text: "How do you prefer to spend your weekends?", options: ["Social activities", "Family time", "Solo relaxation", "Side projects"] },
+                { text: "What's your approach to health and fitness?", options: ["Strict routine", "Regular but flexible", "Occasional", "Minimal"] },
+                { text: "How important is spirituality in your daily life?", options: ["Central", "Regular practice", "Occasionally", "Not a focus"] },
+                { text: "What's your socializing preference?", options: ["Large groups", "Small gatherings", "One-on-one", "Mostly solitary"] },
+                { text: "How do you handle stress?", options: ["Meditation", "Physical activity", "Talk to others", "Distract myself"] },
+                { text: "What's your reading habit?", options: ["Daily", "Several times weekly", "Occasionally", "Rarely"] },
+                { text: "How important is family in decisions?", options: ["Most important", "Very important", "Somewhat", "Separate"] },
+                { text: "What's your financial approach?", options: ["Detailed budgeting", "General planning", "Spend as needed", "Minimal planning"] },
+                { text: "How do you contribute to community?", options: ["Regular volunteer", "Occasional", "Financial support", "Minimal"] },
+                // Add more questions to reach 54...
+            ],
+            professional: [
+                // Work Preferences (20 questions)
+                { text: "What's your ideal work environment?", options: ["Remote", "Hybrid", "Office", "Co-working"] },
+                { text: "What time do you do your best work?", options: ["Early morning", "Late morning", "Afternoon", "Evening"] },
+                { text: "How do you prefer to receive feedback?", options: ["Direct", "Private meeting", "Written", "No preference"] },
+                { text: "What's your meeting preference?", options: ["Minimal", "Necessary only", "Regular check-ins", "Collaborative"] },
+                { text: "How do you approach deadlines?", options: ["Finish early", "On time", "Last minute", "Need extensions"] },
+                { text: "What's your ideal team size?", options: ["Solo", "2-3 people", "4-7 people", "8+ people"] },
+                { text: "How important is workplace flexibility?", options: ["Critical", "Very important", "Somewhat", "Not important"] },
+                { text: "What's your work hours approach?", options: ["Fixed schedule", "Flexible consistent", "Varies daily", "Output-based"] },
+                { text: "How do you handle work stress?", options: ["Proactive planning", "Break tasks down", "Seek help", "Push through"] },
+                { text: "Preferred management style?", options: ["Autonomous", "Guided autonomy", "Close supervision", "Collaborative"] },
+                // Add more questions to reach 54...
+            ],
+            brotherhood: [
+                // Team & Values (20 questions)
+                { text: "How do you define success in team work?", options: ["Collective achievement", "Individual growth", "Both equally", "Task completion"] },
+                { text: "What's your approach to helping teammates?", options: ["Always available", "When asked", "If it benefits me", "Avoid"] },
+                { text: "How important is shared values?", options: ["Essential", "Very important", "Somewhat", "Not important"] },
+                { text: "Conflict resolution style?", options: ["Direct conversation", "Mediation", "Avoid", "Document & discuss"] },
+                { text: "How do you share credit?", options: ["Team gets credit", "Based on contribution", "Individual recognition", "Leader takes credit"] },
+                { text: "What's your learning sharing approach?", options: ["Teach everyone", "Share with select", "Keep to myself", "Only if asked"] },
+                { text: "How important is punctuality?", options: ["Sacred", "Very important", "Somewhat", "Flexible"] },
+                { text: "What's your commitment level?", options: ["100% always", "High but flexible", "Situation dependent", "Minimal"] },
+                { text: "How do you handle failure in team?", options: ["Collective responsibility", "Identify cause", "Blame specific", "Move on quickly"] },
+                { text: "What's your communication frequency?", options: ["Constant", "Regular updates", "When needed", "Minimal"] },
+                // Add more questions to reach 54...
+            ]
+        };
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function getNextMonday10AM() {
+            const now = new Date();
+            const day = now.getDay();
+            const diff = day === 1 ? 7 : (8 - day) % 7;
+            const nextMonday = new Date(now);
+            nextMonday.setDate(now.getDate() + diff);
+            nextMonday.setHours(10, 1, 0, 0);
+            return nextMonday;
+        }
+
+        function formatCurrency(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function showSuccess(title, message) {
+            document.getElementById('success-title').textContent = title;
+            document.getElementById('success-message').textContent = message;
+            showModal('success-modal');
+        }
+
+        // ==================== UI FUNCTIONS ====================
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-container').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.remove('border-orange-500');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Update navigation button
+                const navBtn = document.querySelector(`.nav-btn[data-section="${sectionId}"]`);
+                if (navBtn) {
+                    navBtn.classList.add('active');
+                    navBtn.classList.add('border-orange-500');
+                }
+            }
+        }
+
+        function showAssessmentTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.assessment-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.assessment-tab').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.remove('bg-orange-500');
+                btn.classList.remove('text-black');
+            });
+            
+            // Show selected tab
+            const targetTab = document.getElementById(`${tabId}-assessment`);
+            if (targetTab) {
+                targetTab.classList.add('active');
+                
+                const tabBtn = document.querySelector(`.assessment-tab[data-tab="${tabId}"]`);
+                if (tabBtn) {
+                    tabBtn.classList.add('active');
+                    tabBtn.classList.add('bg-orange-500');
+                    tabBtn.classList.add('text-black');
+                }
+                
+                userState.currentAssessmentTab = tabId;
+                loadCurrentQuestion();
+            }
+        }
+
+        function loadCurrentQuestion() {
+            const tab = userState.currentAssessmentTab;
+            const questions = assessmentQuestions[tab];
+            const progress = userState.assessmentProgress[tab];
+            
+            if (userState.currentQuestionIndex < questions.length) {
+                const question = questions[userState.currentQuestionIndex];
+                const container = document.getElementById(`${tab}-question-container`);
+                
+                container.innerHTML = `
+                    <div class="mb-6">
+                        <h4 class="text-lg mb-4">${question.text}</h4>
+                        <div class="space-y-3">
+                            ${question.options.map((option, index) => `
+                                <div class="question-card" onclick="selectAnswer(${index})" id="option-${index}">
+                                    ${String.fromCharCode(65 + index)}. ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                // Update progress
+                const totalCompleted = Object.values(userState.assessmentProgress).reduce((sum, p) => sum + p.completed, 0);
+                const overallPercent = Math.round((totalCompleted / 108) * 100);
+                
+                document.getElementById('overall-progress').textContent = `${totalCompleted}/108`;
+                document.getElementById('overall-progress-bar').style.width = `${overallPercent}%`;
+                document.getElementById('assessment-progress').textContent = `${overallPercent}%`;
+                document.getElementById('current-question').textContent = userState.currentQuestionIndex + 1;
+                document.getElementById('total-questions').textContent = questions.length;
+                
+                // Update dashboard progress
+                document.querySelector('#dashboard .progress-bar').style.width = `${overallPercent}%`;
+                
+                // Load previous answer if exists
+                const answerKey = `${tab}_${userState.currentQuestionIndex}`;
+                if (userState.answers[answerKey] !== undefined) {
+                    selectAnswer(userState.answers[answerKey]);
+                }
+            }
+        }
+
+        function selectAnswer(index) {
+            const tab = userState.currentAssessmentTab;
+            
+            // Clear previous selection
+            document.querySelectorAll(`#${tab}-question-container .question-card`).forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Select new answer
+            const selectedCard = document.getElementById(`option-${index}`);
+            if (selectedCard) {
+                selectedCard.classList.add('selected');
+                
+                // Store answer
+                const answerKey = `${tab}_${userState.currentQuestionIndex}`;
+                userState.answers[answerKey] = index;
+                
+                // Enable next button
+                document.getElementById('next-question').disabled = false;
+            }
+        }
+
+        function nextQuestion() {
+            const tab = userState.currentAssessmentTab;
+            const questions = assessmentQuestions[tab];
+            const progress = userState.assessmentProgress[tab];
+            
+            // Mark question as completed if answered
+            const answerKey = `${tab}_${userState.currentQuestionIndex}`;
+            if (userState.answers[answerKey] !== undefined && progress.completed <= userState.currentQuestionIndex) {
+                progress.completed++;
+            }
+            
+            userState.currentQuestionIndex++;
+            
+            if (userState.currentQuestionIndex >= questions.length) {
+                // Move to next tab
+                if (tab === 'personal') {
+                    showAssessmentTab('professional');
+                } else if (tab === 'professional') {
+                    showAssessmentTab('brotherhood');
+                } else {
+                    // All questions completed
+                    completeAssessment();
+                    return;
+                }
+                userState.currentQuestionIndex = 0;
+            }
+            
+            loadCurrentQuestion();
+            document.getElementById('prev-question').disabled = userState.currentQuestionIndex === 0;
+        }
+
+        function previousQuestion() {
+            if (userState.currentQuestionIndex > 0) {
+                userState.currentQuestionIndex--;
+                loadCurrentQuestion();
+            }
+            document.getElementById('prev-question').disabled = userState.currentQuestionIndex === 0;
+        }
+
+        function completeAssessment() {
+            // Calculate persona and scores
+            calculatePersona();
+            
+            // Update UI
+            updateProfileDisplay();
+            
+            // Show success
+            showSuccess('Assessment Complete', 'Your professional persona has been identified!');
+            
+            // Return to dashboard
+            showSection('dashboard');
+        }
+
+        function calculatePersona() {
+            // Simple persona calculation based on answers
+            const personaTypes = [
+                { name: 'Integrity Architect', desc: 'Builds systems with uncompromising ethics' },
+                { name: 'Productivity Catalyst', desc: 'Optimizes workflows and time management' },
+                { name: 'Unity Facilitator', desc: 'Bridges gaps and builds cohesive teams' },
+                { name: 'Time Guardian', desc: 'Protects and respects deadlines sacredly' },
+                { name: 'Value Creator', desc: 'Generates meaningful impact through work' }
+            ];
+            
+            // Random selection for demo
+            userState.persona = personaTypes[Math.floor(Math.random() * personaTypes.length)];
+            
+            // Generate skills
+            userState.skills = [
+                { name: 'Integrity', score: 100 },
+                { name: 'Time Management', score: 85 + Math.floor(Math.random() * 15) },
+                { name: 'Collaboration', score: 80 + Math.floor(Math.random() * 20) },
+                { name: 'Problem Solving', score: 75 + Math.floor(Math.random() * 25) },
+                { name: 'Communication', score: 90 + Math.floor(Math.random() * 10) }
+            ];
+            
+            // Update scores
+            userState.productivityScore = 75 + Math.floor(Math.random() * 25);
+            userState.unityIndex = 80 + Math.floor(Math.random() * 20);
+        }
+
+        function updateProfileDisplay() {
+            // Update name and email
+            document.getElementById('user-name').textContent = userState.name;
+            document.getElementById('profile-name').textContent = userState.name;
+            document.getElementById('profile-email').textContent = userState.email;
+            document.getElementById('user-bhratha-email').textContent = userState.bhrathaEmail;
+            
+            // Update scores
+            document.getElementById('integrity-score').textContent = userState.integrityScore + '%';
+            document.getElementById('productivity-score').textContent = userState.productivityScore + '%';
+            document.getElementById('unity-index').textContent = userState.unityIndex + '%';
+            document.getElementById('earned-total').textContent = userState.earnedTotal.toLocaleString();
+            document.getElementById('user-balance').textContent = formatCurrency(userState.balance);
+            
+            // Update persona
+            if (userState.persona) {
+                document.getElementById('persona-display').innerHTML = `
+                    <h4 class="text-lg mb-2 highlight-orange">${userState.persona.name}</h4>
+                    <p class="text-gray-400 mb-4">${userState.persona.desc}</p>
+                    <div class="integrity-badge">Professional Persona Verified</div>
+                `;
+            }
+            
+            // Update skills
+            const skillsList = document.getElementById('skills-list');
+            if (userState.skills.length > 0) {
+                skillsList.innerHTML = userState.skills.map(skill => `
+                    <div class="flex justify-between mb-2">
+                        <span>${skill.name}</span>
+                        <span class="rupee">${skill.score}%</span>
+                    </div>
+                `).join('');
+            }
+            
+            // Update job stats
+            const jobStats = document.getElementById('job-stats');
+            jobStats.innerHTML = `
+                <div class="flex justify-between mb-2">
+                    <span class="text-gray-400">Completed</span>
+                    <span>${userState.jobStats.completed}</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span class="text-gray-400">On Time</span>
+                    <span>${userState.jobStats.onTime}%</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Rating</span>
+                    <span>${userState.jobStats.rating.toFixed(1)}</span>
+                </div>
+            `;
+        }
+
+        function generateUniform() {
+            const container = document.getElementById('profile-image-container');
+            container.innerHTML = `
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-500/20 to-blue-500/20">
+                    <i class="fas fa-tshirt text-4xl" style="color: var(--orange);"></i>
+                </div>
+            `;
+            showSuccess('Uniform Generated', 'AI has mapped your professional persona to your dream uniform!');
+        }
+
+        // ==================== AUTHENTICATION ====================
+        function showAuthModal() {
+            showModal('auth-modal');
+        }
+
+        function initiateAadharOTP() {
+            const aadhar = document.getElementById('auth-aadhar').value;
+            const name = document.getElementById('auth-name').value;
+            const email = document.getElementById('auth-email').value;
+            const phone = document.getElementById('auth-phone').value;
+            
+            if (!aadhar || aadhar.length !== 12 || !/^\d+$/.test(aadhar)) {
+                alert('TYPE 194719471947');
+                return;
+            }
+            
+            if (!name || name.length < 2) {
+                alert('Please enter your full name');
+                return;
+            }
+            
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            if (!phone || phone.length < 10) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+            
+            // Simulate OTP sending
+            document.getElementById('otp-section').style.display = 'block';
+            showSuccess('OTP Sent', 'A 6-digit OTP has been sent to your registered mobile number');
+        }
+
+        function verifyAadharOTP() {
+            const otp = document.getElementById('auth-otp').value;
+            
+            if (!otp || otp.length !== 6 || !/^\d+$/.test(otp)) {
+                alert('Please enter a valid 6-digit OTP');
+                return;
+            }
+            
+            // Simulate successful authentication
+            authenticateUser();
+        }
+
+        function authenticateUser() {
+            // Set user state
+            userState.authenticated = true;
+            userState.name = document.getElementById('auth-name').value;
+            userState.email = document.getElementById('auth-email').value;
+            userState.phone = document.getElementById('auth-phone').value;
+            userState.aadhar = document.getElementById('auth-aadhar').value;
+            userState.bhrathaEmail = `${userState.name.toLowerCase().replace(/\s+/g, '.')}@bhratha.dev`;
+            userState.subscriptionActive = true;
+            
+            // Switch to post-auth view
+            document.body.classList.remove('pre-auth');
+            document.body.classList.add('post-auth');
+            document.getElementById('pre-auth-container').style.display = 'none';
+            document.getElementById('post-auth-container').style.display = 'block';
+            
+            // Close modal
+            closeModal('auth-modal');
+            
+            // Update UI
+            updateProfileDisplay();
+            
+            // Initialize jobs
+            loadJobs();
+            
+            showSuccess('Welcome to bhratha', 'Your integrity-driven journey begins now!');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                userState.authenticated = false;
+                document.body.classList.remove('post-auth');
+                document.body.classList.add('pre-auth');
+                document.getElementById('pre-auth-container').style.display = 'block';
+                document.getElementById('post-auth-container').style.display = 'none';
+                showSection('about');
+            }
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function toggleCheckbox(element) {
+            element.classList.toggle('checked');
+        }
+
+        // ==================== PAYMENT FUNCTIONS ====================
+        function showPaymentModal() {
+            showModal('payment-modal');
+            
+            // Set up payment method selection
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', function() {
+                    document.querySelectorAll('.payment-method').forEach(m => {
+                        m.classList.remove('active');
+                        m.classList.remove('border-orange-500');
+                    });
+                    this.classList.add('active');
+                    this.classList.add('border-orange-500');
+                    
+                    const methodType = this.dataset.method;
+                    document.getElementById('upi-details').style.display = methodType === 'upi' ? 'block' : 'none';
+                    document.getElementById('netbanking-details').style.display = methodType === 'netbanking' ? 'block' : 'none';
+                });
+            });
+        }
+
+        function simulateUPIPayment() {
+            userState.balance += 108;
+            updateProfileDisplay();
+            closeModal('payment-modal');
+            showSuccess('Subscription Active', 'Your ₹108 monthly subscription is now active!');
+        }
+
+        function simulateBankPayment() {
+            userState.balance += 108;
+            updateProfileDisplay();
+            closeModal('payment-modal');
+            showSuccess('Subscription Active', 'Bank transfer successful! Subscription activated.');
+        }
+
+        // ==================== JOB FUNCTIONS ====================
+        function loadJobs() {
+            const jobs = [
+                {
+                    id: 1,
+                    title: 'Website UI Design',
+                    type: 'hourly',
+                    category: 'creative',
+                    amount: 1001,
+                    deadline: '24 hours',
+                    description: 'Design modern UI for corporate website'
+                },
+                {
+                    id: 2,
+                    title: 'Market Research Report',
+                    type: 'weekly',
+                    category: 'consulting',
+                    amount: 10001,
+                    deadline: '7 days',
+                    description: 'Comprehensive market analysis for tech startup'
+                },
+                {
+                    id: 3,
+                    title: 'Mobile App Development',
+                    type: 'monthly',
+                    category: 'tech',
+                    amount: 100001,
+                    deadline: '30 days',
+                    description: 'Full-stack mobile application development'
+                },
+                {
+                    id: 4,
+                    title: 'Social Media Campaign',
+                    type: 'weekly',
+                    category: 'creative',
+                    amount: 10001,
+                    deadline: '7 days',
+                    description: '30-day social media strategy and execution'
+                },
+                {
+                    id: 5,
+                    title: 'Financial Audit',
+                    type: 'monthly',
+                    category: 'admin',
+                    amount: 100001,
+                    deadline: '30 days',
+                    description: 'Quarterly financial audit for SME'
+                }
+            ];
+            
+            const container = document.getElementById('job-listings');
+            container.innerHTML = jobs.map(job => `
+                <div class="job-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">${job.title}</h3>
+                            <div class="flex items-center space-x-4 mb-2">
+                                <span class="integrity-badge">${job.type.toUpperCase()}</span>
+                                <span class="text-gray-400">${job.category}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl rupee font-bold">${formatCurrency(job.amount)}</div>
+                            <div class="text-sm text-gray-400">Deadline: ${job.deadline}</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">${job.description}</p>
+                    <div class="flex justify-between items-center">
+                        <div class="timer-display">
+                            <i class="fas fa-clock mr-2"></i>Strict Deadline
+                        </div>
+                        <button onclick="applyForJob(${job.id})" class="btn-primary">
+                            <i class="fas fa-handshake mr-2"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterJobs() {
+            const type = document.getElementById('job-type').value;
+            const category = document.getElementById('job-category').value;
+            const search = document.getElementById('job-search').value.toLowerCase();
+            
+            // This would filter jobs in a real implementation
+            console.log('Filtering jobs:', { type, category, search });
+            showSuccess('Filters Applied', 'Job listings have been filtered based on your criteria.');
+        }
+
+        function applyForJob(jobId) {
+            showSuccess('Application Submitted', 'Your job application has been submitted with a Godlined agreement.');
+            userState.jobStats.completed++;
+            updateProfileDisplay();
+        }
+
+        // ==================== FOUNDATION FUNCTIONS ====================
+        function showBidModal() {
+            document.getElementById('modal-current-bid').textContent = formatCurrency(foundationState.currentBid);
+            document.getElementById('user-max-bid').textContent = formatCurrency(foundationState.currentBid + 1000);
+            showModal('bid-modal');
+        }
+
+        function placeBid() {
+            const amount = parseInt(document.getElementById('bid-amount').value);
+            
+            if (!amount || amount < 1000) {
+                alert('Minimum bid amount is ₹1,000');
+                return;
+            }
+            
+            if (amount <= foundationState.currentBid) {
+                alert(`Your bid must be higher than current highest bid of ${formatCurrency(foundationState.currentBid)}`);
+                return;
+            }
+            
+            foundationState.currentBid = amount;
+            document.getElementById('current-bid').textContent = formatCurrency(amount);
+            
+            closeModal('bid-modal');
+            showSuccess('Bid Placed', `Your bid of ${formatCurrency(amount)} has been recorded for Monday's database auction.`);
+        }
+
+        function showDonationModal(amount) {
+            if (amount) {
+                document.getElementById('donation-amount').textContent = formatCurrency(amount);
+            }
+            showModal('donation-modal');
+        }
+
+        function setDonationAmount(amount) {
+            document.getElementById('donation-amount').textContent = formatCurrency(amount);
+            document.getElementById('custom-donation').value = amount;
+        }
+
+        function processDonation() {
+            const amount = parseInt(document.getElementById('custom-donation').value) || 0;
+            const purpose = document.getElementById('donation-purpose').value;
+            
+            if (amount < 100) {
+                alert('Minimum donation amount is ₹100');
+                return;
+            }
+            
+            foundationState.donations.push({
+                amount,
+                purpose,
+                timestamp: new Date().toISOString()
+            });
+            
+            closeModal('donation-modal');
+            showSuccess('Donation Recorded', `Thank you for your donation of ${formatCurrency(amount)} to support ${purpose.replace('_', ' ')}.`);
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up next auction time
+            const nextAuctionDate = foundationState.nextAuction;
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('next-auction').textContent = nextAuctionDate.toLocaleDateString('en-IN', options) + ' 10:01 AM';
+            
+            // Initialize timer for question timing
+            let timerSeconds = 0;
+            setInterval(() => {
+                if (document.getElementById('question-timer')) {
+                    timerSeconds++;
+                    const minutes = Math.floor(timerSeconds / 60);
+                    const seconds = timerSeconds % 60;
+                    document.getElementById('question-timer').textContent = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+            
+            // Load initial assessment question
+            if (userState.authenticated) {
+                loadCurrentQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
